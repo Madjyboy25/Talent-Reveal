@@ -1,0 +1,184 @@
+{
+  "talents": [
+    {
+      "id": "Visionary",
+      "name": "Visionary",
+      "emoji": "🔭",
+      "description": "You naturally see future possibilities before others. You excel at big-picture thinking, innovation, and long-term planning.",
+      "strengths": ["Big-picture thinking", "Innovation", "Long-term planning", "Seeing trends", "Inspiring others with vision"],
+      "famous": "Elon Musk, Nikola Tesla, Steve Jobs",
+      "careers": "Entrepreneurship, Product Design, Technology Innovation, Strategic Consulting"
+    },
+    {
+      "id": "Innovator",
+      "name": "Innovator",
+      "emoji": "💡",
+      "description": "You thrive on creating new ideas and improving the status quo. You love turning concepts into reality.",
+      "strengths": ["Creative thinking", "Resourcefulness", "Adaptability", "Idea generation", "Risk-taking"],
+      "famous": "Thomas Edison, Marie Curie, Jeff Bezos",
+      "careers": "R&D, Startup Founder, Product Manager, Engineering"
+    },
+    {
+      "id": "Strategist",
+      "name": "Strategist",
+      "emoji": "♟️",
+      "description": "You think several moves ahead and excel at planning. You see patterns and optimize for the best outcome.",
+      "strengths": ["Strategic planning", "Pattern recognition", "Decision-making", "Resource allocation", "Competitive analysis"],
+      "famous": "Sun Tzu, Warren Buffett, Sheryl Sandberg",
+      "careers": "Management Consulting, Business Strategy, Military/Defense, Game Design"
+    },
+    {
+      "id": "Leader",
+      "name": "Leader",
+      "emoji": "👥",
+      "description": "You inspire and guide others toward a common goal. People naturally look to you for direction.",
+      "strengths": ["Influence", "Delegation", "Motivation", "Conflict resolution", "Building teams"],
+      "famous": "Nelson Mandela, Oprah Winfrey, Winston Churchill",
+      "careers": "Executive Leadership, Politics, Nonprofit Director, Team Management"
+    },
+    {
+      "id": "Communicator",
+      "name": "Communicator",
+      "emoji": "🎤",
+      "description": "You express ideas clearly and persuasively. You connect with audiences and get your message across.",
+      "strengths": ["Public speaking", "Writing", "Persuasion", "Clarity", "Storytelling"],
+      "famous": "Martin Luther King Jr., Brené Brown, Tony Robbins",
+      "careers": "Public Relations, Journalism, Marketing, Keynote Speaking"
+    },
+    {
+      "id": "Connector",
+      "name": "Connector",
+      "emoji": "🌐",
+      "description": "You build bridges between people and ideas. Your network is one of your greatest assets.",
+      "strengths": ["Networking", "Relationship building", "Collaboration", "Introducing people", "Community building"],
+      "famous": "Malcolm Gladwell (connector archetype), Reid Hoffman, Arianna Huffington",
+      "careers": "Business Development, Event Planning, Community Management, Sales"
+    },
+    {
+      "id": "Problem Solver",
+      "name": "Problem Solver",
+      "emoji": "🔧",
+      "description": "You love tackling complex challenges and finding practical solutions. No puzzle is too hard.",
+      "strengths": ["Analytical thinking", "Creativity under pressure", "Persistence", "Logical reasoning", "Debugging"],
+      "famous": "Albert Einstein, Grace Hopper, Elon Musk",
+      "careers": "Engineering, Consulting, IT, Operations"
+    },
+    {
+      "id": "Builder",
+      "name": "Builder",
+      "emoji": "🏗️",
+      "description": "You create tangible things—systems, products, or structures. You take pride in what you construct.",
+      "strengths": ["Execution", "Hands-on skills", "Project completion", "Attention to detail", "Resourcefulness"],
+      "famous": "Frank Lloyd Wright, Steve Wozniak, Isambard Kingdom Brunel",
+      "careers": "Construction, Software Development, Manufacturing, Architecture"
+    },
+    {
+      "id": "Analyzer",
+      "name": "Analyzer",
+      "emoji": "📊",
+      "description": "You make sense of data and find insights others miss. You trust numbers and evidence.",
+      "strengths": ["Data analysis", "Critical thinking", "Accuracy", "Reporting", "Identifying trends"],
+      "famous": "Nate Silver, Florence Nightingale, Hans Rosling",
+      "careers": "Data Science, Finance, Research, Business Intelligence"
+    },
+    {
+      "id": "Storyteller",
+      "name": "Storyteller",
+      "emoji": "📖",
+      "description": "You bring ideas to life through narrative. You make people feel and remember through stories.",
+      "strengths": ["Narrative craft", "Emotional resonance", "Memorable messaging", "Character development", "Engagement"],
+      "famous": "J.K. Rowling, Steven Spielberg, Chimamanda Ngozi Adichie",
+      "careers": "Writing, Film, Marketing, Brand Strategy"
+    },
+    {
+      "id": "Designer",
+      "name": "Designer",
+      "emoji": "🎨",
+      "description": "You shape how things look and feel. You care about aesthetics, usability, and user experience.",
+      "strengths": ["Visual thinking", "Creativity", "User empathy", "Aesthetic sense", "Prototyping"],
+      "famous": "Dieter Rams, Jony Ive, Zaha Hadid",
+      "careers": "UX/UI Design, Graphic Design, Industrial Design, Architecture"
+    },
+    {
+      "id": "Teacher",
+      "name": "Teacher",
+      "emoji": "📚",
+      "description": "You help others learn and grow. You break down complex topics and make them accessible.",
+      "strengths": ["Patience", "Clarity", "Adapting to learners", "Encouragement", "Curriculum design"],
+      "famous": "Maria Montessori, Sal Khan, bell hooks",
+      "careers": "Education, Training, EdTech, Coaching"
+    },
+    {
+      "id": "Explorer",
+      "name": "Explorer",
+      "emoji": "🌍",
+      "description": "You are curious about the world and love discovering new places, ideas, or approaches.",
+      "strengths": ["Curiosity", "Open-mindedness", "Adventure", "Learning new things", "Adaptability"],
+      "famous": "Neil Armstrong, Jane Goodall, Anthony Bourdain",
+      "careers": "Travel, Research, Journalism, Exploration"
+    },
+    {
+      "id": "Negotiator",
+      "name": "Negotiator",
+      "emoji": "🤝",
+      "description": "You find win-win solutions and get deals done. You read people and situations well.",
+      "strengths": ["Persuasion", "Empathy", "Reading people", "Compromise", "Closing deals"],
+      "famous": "Chris Voss, Herb Cohen, Nelson Mandela",
+      "careers": "Sales, Law, Diplomacy, Business Development"
+    },
+    {
+      "id": "Organizer",
+      "name": "Organizer",
+      "emoji": "📋",
+      "description": "You bring order to chaos. You love systems, lists, and making sure nothing falls through the cracks.",
+      "strengths": ["Planning", "Time management", "Process design", "Attention to detail", "Efficiency"],
+      "famous": "Marie Kondo, David Allen, Tim Ferriss",
+      "careers": "Project Management, Operations, Executive Assistant, Event Planning"
+    },
+    {
+      "id": "Motivator",
+      "name": "Motivator",
+      "emoji": "✨",
+      "description": "You energize and inspire others to take action. Your enthusiasm is contagious.",
+      "strengths": ["Energy", "Encouragement", "Positive mindset", "Inspiring action", "Resilience"],
+      "famous": "Tony Robbins, Simon Sinek, Mel Robbins",
+      "careers": "Coaching, HR, Sales Leadership, Motivational Speaking"
+    },
+    {
+      "id": "Researcher",
+      "name": "Researcher",
+      "emoji": "🔬",
+      "description": "You dig deep to find answers. You value evidence, accuracy, and thorough investigation.",
+      "strengths": ["Curiosity", "Rigorous methodology", "Patience", "Synthesis", "Critical evaluation"],
+      "famous": "Marie Curie, Carl Sagan, Katherine Johnson",
+      "careers": "Academia, Market Research, Science, Journalism"
+    },
+    {
+      "id": "Entrepreneur",
+      "name": "Entrepreneur",
+      "emoji": "🚀",
+      "description": "You see opportunities and take initiative. You're comfortable with risk and building something from nothing.",
+      "strengths": ["Initiative", "Risk tolerance", "Resourcefulness", "Persistence", "Vision execution"],
+      "famous": "Richard Branson, Sara Blakely, Mark Zuckerberg",
+      "careers": "Startup Founder, Venture Capital, Business Owner, Intrapreneur"
+    },
+    {
+      "id": "Performer",
+      "name": "Performer",
+      "emoji": "🎭",
+      "description": "You shine in the spotlight. You connect with audiences through presence, expression, or artistry.",
+      "strengths": ["Stage presence", "Expression", "Charisma", "Timing", "Emotional range"],
+      "famous": "Beyoncé, Meryl Streep, Lin-Manuel Miranda",
+      "careers": "Acting, Music, Public Speaking, Entertainment"
+    },
+    {
+      "id": "Mediator",
+      "name": "Mediator",
+      "emoji": "⚖️",
+      "description": "You bring people together and help resolve conflicts. You see multiple perspectives and find common ground.",
+      "strengths": ["Empathy", "Fairness", "Listening", "Calm under pressure", "Finding compromise"],
+      "famous": "Desmond Tutu, Kofi Annan, Ruth Bader Ginsburg",
+      "careers": "Law, HR, Diplomacy, Conflict Resolution"
+    }
+  ]
+}
