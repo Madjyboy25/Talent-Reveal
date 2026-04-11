@@ -18,6 +18,29 @@
     questionCount: 0
   };
 
+  const bookRecommendations = {
+    "Visionary": { message: "If you want to turn your big ideas into real success, this book can guide you step by step.", url: "https://amzn.to/41AM050" },
+    "Innovator": { message: "This book will help you turn your creative ideas into real-world results and opportunities.", url: "https://amzn.to/4sbU1ID" },
+    "Strategist": { message: "Learn how to think smarter and plan better — this book can help you turn strategy into success.", url: "https://amzn.to/3PT5bo0" },
+    "Leader": { message: "If you want to become a stronger leader and inspire others, this book is a great next step.", url: "https://amzn.to/4sqdSE9" },
+    "Communicator": { message: "This book will help you express yourself better and influence people with confidence.", url: "https://amzn.to/4tj5Ldd" },
+    "Connector": { message: "Learn how to build powerful relationships and open new opportunities with this book.", url: "https://amzn.to/4lYkTKs" },
+    "Problem Solver": { message: "This book helps you solve problems faster and think more effectively in any situation.", url: "https://amzn.to/41DzSA7" },
+    "Builder": { message: "Turn your ideas into real projects — this book shows you how to build and succeed.", url: "https://amzn.to/4cmzv2b" },
+    "Analyzer": { message: "Improve your thinking and decision-making with this powerful guide.", url: "https://amzn.to/41AO4dg" },
+    "Storyteller": { message: "This book will help you tell better stories and capture people's attention easily.", url: "https://amzn.to/4sLmx4Y" },
+    "Designer": { message: "Learn how to create impactful and beautiful ideas with this helpful guide.", url: "https://amzn.to/4e1aaNk" },
+    "Teacher": { message: "This book will help you explain ideas clearly and teach others more effectively.", url: "https://amzn.to/4s2EsD3" },
+    "Explorer": { message: "If you want to grow through new experiences, this book will inspire your journey.", url: "https://amzn.to/4saRYVh" },
+    "Negotiator": { message: "Learn how to communicate better and get what you want with confidence.", url: "https://amzn.to/4dUDnJS" },
+    "Organizer": { message: "This book helps you stay focused, organized, and in control of your goals.", url: "https://amzn.to/4shyxu0" },
+    "Motivator": { message: "If you want to stay driven and inspire yourself and others, this book is perfect for you.", url: "https://amzn.to/3NZRinn" },
+    "Researcher": { message: "This book will help you think deeper and understand things more clearly.", url: "https://amzn.to/47Bq6SG" },
+    "Entrepreneur": { message: "Learn how to turn your ideas into income and build something successful.", url: "https://amzn.to/41Jj6zy" },
+    "Performer": { message: "This book will help you gain confidence and perform better in front of others.", url: "https://amzn.to/412p1j8" },
+    "Mediator": { message: "Learn how to handle conflicts and bring balance to any situation with this book.", url: "https://amzn.to/4tc3d0g" }
+  };
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -40,16 +63,12 @@
     resultStrengths: $('#result-strengths'),
     resultFamous: $('#result-famous'),
     resultCareers: $('#result-careers'),
+    resultBook: $('#result-book'),
     shareTwitter: $('#share-twitter'),
     shareFacebook: $('#share-facebook'),
     shareLinkedin: $('#share-linkedin'),
     shareWhatsapp: $('#share-whatsapp'),
-    retryBtn: $('#retry-btn'),
-    scoresNavLink: $('#scores-nav-link'),
-    scoresModal: $('#scores-modal'),
-    radarWrap: $('#radar-wrap'),
-    scoresModalClose: $('.scores-modal-close'),
-    scoresModalBackdrop: $('.scores-modal-backdrop')
+    retryBtn: $('#retry-btn')
   };
 
   function showScreen(name) {
@@ -178,6 +197,7 @@
       elements.resultStrengths.innerHTML = '';
       elements.resultFamous.textContent = '—';
       elements.resultCareers.textContent = '—';
+      elements.resultBook.innerHTML = '';
     } else {
       const displayName = talent.emoji ? `${talent.name} ${talent.emoji}` : talent.name;
       elements.resultBadge.textContent = talent.emoji || '✨';
@@ -188,6 +208,7 @@
         .join('');
       elements.resultFamous.textContent = talent.famous || '—';
       elements.resultCareers.textContent = talent.careers || '—';
+      renderBookRecommendation(talentId);
       updateShareLinks(talent);
     }
 
@@ -217,6 +238,15 @@
     }, 300);
   }
 
+  function renderBookRecommendation(talentId) {
+    const book = bookRecommendations[talentId];
+    if (!book) {
+      elements.resultBook.innerHTML = '';
+      return;
+    }
+    elements.resultBook.innerHTML = `<p>${escapeHtml(book.message)}</p><p>👉 See book: <a href="${book.url}" target="_blank" rel="noopener">${book.url}</a></p>`;
+  }
+
   function updateShareLinks(talent) {
     const displayName = talent.emoji ? `${talent.name} ${talent.emoji}` : talent.name;
     const text = encodeURIComponent(`My hidden talent is ${displayName}! Discover yours with Talent Reveal.`);
@@ -228,55 +258,7 @@
       elements.shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(decodeURIComponent(text) + ' ' + decodeURIComponent(url))}`;
   }
 
-  function openScoresModal() {
-    const talents = Object.values(talentsMap);
-    const maxScore = Math.max(1, ...Object.values(state.points), 0);
-    const count = talents.length;
-    const cx = 200;
-    const cy = 200;
-    const chartRadius = 130;
-    const labelRadius = 148;
 
-    const angleRad = (i) => ((-90 + (i * 360) / count) * Math.PI) / 180;
-    const point = (r, i) => {
-      const a = angleRad(i);
-      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    };
-
-    const gridCircles = [0.25, 0.5, 0.75, 1].map(
-      (f) => `<circle class="radar-grid-line" cx="${cx}" cy="${cy}" r="${chartRadius * f}" />`
-    ).join('');
-
-    const axes = talents.map((_, i) => {
-      const [x, y] = point(chartRadius, i);
-      return `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" />`;
-    }).join('');
-
-    const scores = talents.map((t) => (state.points[t.id] || 0) / maxScore);
-    const polygonPoints = talents.map((_, i) => point(chartRadius * scores[i], i).join(',')).join(' ');
-    const shape = `<polygon class="radar-shape" points="${polygonPoints}" />`;
-
-    const labels = talents.map((t, i) => {
-      const [x, y] = point(labelRadius, i);
-      return `<text class="radar-label" x="${x}" y="${y}">${escapeHtml(t.name)}</text>`;
-    }).join('');
-
-    const svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Radar chart of your scores in 20 talent categories">
-      ${gridCircles}
-      ${axes}
-      ${shape}
-      ${labels}
-    </svg>`;
-
-    elements.radarWrap.innerHTML = svg;
-    elements.scoresModal.classList.add('is-open');
-    elements.scoresModal.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeScoresModal() {
-    elements.scoresModal.classList.remove('is-open');
-    elements.scoresModal.setAttribute('aria-hidden', 'true');
-  }
 
   function startQuiz() {
     state.askedIds = new Set();
@@ -314,9 +296,6 @@
 
       elements.startBtn.addEventListener('click', startQuiz);
       elements.retryBtn.addEventListener('click', startQuiz);
-      elements.scoresNavLink.addEventListener('click', openScoresModal);
-      elements.scoresModalClose.addEventListener('click', closeScoresModal);
-      elements.scoresModalBackdrop.addEventListener('click', closeScoresModal);
     }).catch(err => {
       console.error('Failed to load quiz data:', err);
       alert('Could not load quiz. Make sure questions.json and talents.json are available.');
